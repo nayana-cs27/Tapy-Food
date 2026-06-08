@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Shippori+Mincho:wght@400;700&display=swap');
+
+:root {
+  /* Colors */
+  --color-primary: #1E2016;
+  --color-secondary: #7B8069;
+  --color-tertiary: #B0361B;
+  --color-neutral: #F0EBDA;
+  --color-surface: #F8F3E1;
+  --color-on-primary: #F8F3E1;
+
+  /* Typography */
+  --font-display: 'Shippori Mincho', serif;
+  --font-h1: 'Shippori Mincho', serif;
+  --font-body: 'Noto Serif JP', serif;
+  --font-label: 'Noto Sans JP', sans-serif;
+
+  /* Border Radius */
+  --rounded-sm: 2px;
+  --rounded-md: 4px;
+  --rounded-lg: 8px;
+
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+  --spacing-xl: 64px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  background-color: var(--color-neutral);
+  color: var(--color-primary);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Classes */
+.display-text {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+h1, h2, h3, .h1-text {
+  font-family: var(--font-h1);
+  font-weight: 400;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.h1-text {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.label-text {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+/* Layout Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1px solid rgba(123, 128, 105, 0.3);
+}
+
+.logo {
+  text-decoration: none;
+}
+
+.navlist {
+  list-style: none;
+  display: flex;
+  gap: var(--spacing-lg);
+  margin: 0;
+  padding: 0;
+}
+
+.navlist li a {
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.navlist li a:hover {
+  color: var(--color-primary);
+}
+
+/* Hero Section */
+.hero {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: var(--spacing-lg) auto;
+  color: var(--color-secondary);
+}
+
+/* Section Spacing */
+.section {
+  padding: 80px 0;
+}
+
+.section-header {
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+
+.section-header p {
+  color: var(--color-secondary);
+  margin-top: var(--spacing-sm);
+}
+
+/* Grid Layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+/* Card Component */
+.card {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-radius: var(--rounded-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--rounded-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-title {
+  font-family: var(--font-h1);
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.card p {
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-lg);
+  flex-grow: 1;
+}
+
+/* Button */
+.btn-primary {
+  background-color: var(--color-tertiary);
+  color: var(--color-on-primary);
+  border-radius: var(--rounded-md);
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+/* Specific to single action per screen requirement:
+   Most cards have "Order Now" or "View Menu".
+   To adhere to the single accent rule, we can style the cards with subtle actions,
+   but as per standard e-commerce, add to cart inside a list is fine if it's the primary interaction.
+   However, the design guidelines mention "Tertiary is the sole driver for interaction. Reserve it."
+   I will keep the btn-primary styling consistent. */
+
+/* Forms */
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  padding: var(--spacing-xl);
+  border-radius: var(--rounded-lg);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--rounded-sm);
+  font-family: var(--font-body);
+  background-color: var(--color-neutral);
+  color: var(--color-primary);
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-tertiary);
+}
+
+.contact-form .btn-primary {
+  width: 100%;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid rgba(123, 128, 105, 0.3);
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+  margin-top: var(--spacing-xl);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.social-links img {
+  filter: grayscale(100%) brightness(50%) sepia(100%) hue-rotate(40deg) saturate(50%); /* blending into secondary color roughly */
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  width: 24px;
+  height: 24px;
+}
+
+.social-links a:hover img {
+  opacity: 1;
+}
+
+.footer p {
+  color: var(--color-secondary);
+  font-size: 0.9rem;
+}
